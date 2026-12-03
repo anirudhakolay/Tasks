@@ -16,7 +16,10 @@
       "name": "Schedule Trigger (7 PM Daily)",
       "type": "n8n-nodes-base.scheduleTrigger",
       "typeVersion": 1.2,
-      "position": [200, 300]
+      "position": [
+        200,
+        300
+      ]
     },
     {
       "parameters": {
@@ -45,7 +48,10 @@
       "name": "Read Pending Ideas (Google Sheets)",
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.5,
-      "position": [440, 300]
+      "position": [
+        440,
+        300
+      ]
     },
     {
       "parameters": {
@@ -56,7 +62,10 @@
       "name": "Pick First Pending Idea",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [680, 300]
+      "position": [
+        680,
+        300
+      ]
     },
     {
       "parameters": {
@@ -82,7 +91,10 @@
       "name": "Generate Content (Groq LLM)",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
-      "position": [920, 300]
+      "position": [
+        920,
+        300
+      ]
     },
     {
       "parameters": {
@@ -93,7 +105,10 @@
       "name": "Parse LLM Output",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [1160, 300]
+      "position": [
+        1160,
+        300
+      ]
     },
     {
       "parameters": {
@@ -105,7 +120,10 @@
       "name": "Post to Telegram",
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
-      "position": [1400, 200]
+      "position": [
+        1400,
+        200
+      ]
     },
     {
       "parameters": {
@@ -117,7 +135,10 @@
       "name": "Post to LinkedIn",
       "type": "n8n-nodes-base.linkedIn",
       "typeVersion": 1,
-      "position": [1400, 400]
+      "position": [
+        1400,
+        400
+      ]
     },
     {
       "parameters": {
@@ -139,7 +160,9 @@
             "status": "posted",
             "posted_at": "={{ $('Parse LLM Output').item.json.posted_at }}"
           },
-          "matchingColumns": ["row_number"]
+          "matchingColumns": [
+            "row_number"
+          ]
         },
         "options": {}
       },
@@ -147,7 +170,10 @@
       "name": "Mark Row Posted (Google Sheets)",
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.5,
-      "position": [1660, 300]
+      "position": [
+        1660,
+        300
+      ]
     }
   ],
   "connections": {
