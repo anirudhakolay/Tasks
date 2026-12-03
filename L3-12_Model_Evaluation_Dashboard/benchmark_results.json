@@ -1,0 +1,202 @@
+[
+  {
+    "model": "gpt-4o",
+    "provider": "OpenAI",
+    "task": "Summarization",
+    "latency_ms": 1120,
+    "prompt_tokens": 420,
+    "completion_tokens": 140,
+    "cost_usd": 0.00245,
+    "quality_score": 9.3
+  },
+  {
+    "model": "gpt-4o",
+    "provider": "OpenAI",
+    "task": "Coding",
+    "latency_ms": 1480,
+    "prompt_tokens": 380,
+    "completion_tokens": 260,
+    "cost_usd": 0.00355,
+    "quality_score": 9.5
+  },
+  {
+    "model": "gpt-4o",
+    "provider": "OpenAI",
+    "task": "Reasoning",
+    "latency_ms": 1650,
+    "prompt_tokens": 310,
+    "completion_tokens": 290,
+    "cost_usd": 0.003675,
+    "quality_score": 9.4
+  },
+  {
+    "model": "gpt-4o",
+    "provider": "OpenAI",
+    "task": "Extraction",
+    "latency_ms": 980,
+    "prompt_tokens": 450,
+    "completion_tokens": 110,
+    "cost_usd": 0.002225,
+    "quality_score": 9.6
+  },
+  {
+    "model": "gpt-4o-mini",
+    "provider": "OpenAI",
+    "task": "Summarization",
+    "latency_ms": 540,
+    "prompt_tokens": 420,
+    "completion_tokens": 135,
+    "cost_usd": 0.000144,
+    "quality_score": 8.7
+  },
+  {
+    "model": "gpt-4o-mini",
+    "provider": "OpenAI",
+    "task": "Coding",
+    "latency_ms": 710,
+    "prompt_tokens": 380,
+    "completion_tokens": 240,
+    "cost_usd": 0.000201,
+    "quality_score": 8.6
+  },
+  {
+    "model": "gpt-4o-mini",
+    "provider": "OpenAI",
+    "task": "Reasoning",
+    "latency_ms": 790,
+    "prompt_tokens": 310,
+    "completion_tokens": 270,
+    "cost_usd": 0.000208,
+    "quality_score": 8.4
+  },
+  {
+    "model": "gpt-4o-mini",
+    "provider": "OpenAI",
+    "task": "Extraction",
+    "latency_ms": 460,
+    "prompt_tokens": 450,
+    "completion_tokens": 105,
+    "cost_usd": 0.000131,
+    "quality_score": 9.1
+  },
+  {
+    "model": "claude-3.5-sonnet",
+    "provider": "Anthropic",
+    "task": "Summarization",
+    "latency_ms": 1240,
+    "prompt_tokens": 420,
+    "completion_tokens": 150,
+    "cost_usd": 0.00351,
+    "quality_score": 9.4
+  },
+  {
+    "model": "claude-3.5-sonnet",
+    "provider": "Anthropic",
+    "task": "Coding",
+    "latency_ms": 1520,
+    "prompt_tokens": 380,
+    "completion_tokens": 275,
+    "cost_usd": 0.005265,
+    "quality_score": 9.7
+  },
+  {
+    "model": "claude-3.5-sonnet",
+    "provider": "Anthropic",
+    "task": "Reasoning",
+    "latency_ms": 1710,
+    "prompt_tokens": 310,
+    "completion_tokens": 300,
+    "cost_usd": 0.00543,
+    "quality_score": 9.5
+  },
+  {
+    "model": "claude-3.5-sonnet",
+    "provider": "Anthropic",
+    "task": "Extraction",
+    "latency_ms": 1050,
+    "prompt_tokens": 450,
+    "completion_tokens": 115,
+    "cost_usd": 0.003075,
+    "quality_score": 9.5
+  },
+  {
+    "model": "gemini-2.5-flash",
+    "provider": "Google",
+    "task": "Summarization",
+    "latency_ms": 430,
+    "prompt_tokens": 420,
+    "completion_tokens": 130,
+    "cost_usd": 9.4e-05,
+    "quality_score": 8.8
+  },
+  {
+    "model": "gemini-2.5-flash",
+    "provider": "Google",
+    "task": "Coding",
+    "latency_ms": 590,
+    "prompt_tokens": 380,
+    "completion_tokens": 230,
+    "cost_usd": 0.00013,
+    "quality_score": 8.7
+  },
+  {
+    "model": "gemini-2.5-flash",
+    "provider": "Google",
+    "task": "Reasoning",
+    "latency_ms": 640,
+    "prompt_tokens": 310,
+    "completion_tokens": 255,
+    "cost_usd": 0.000133,
+    "quality_score": 8.6
+  },
+  {
+    "model": "gemini-2.5-flash",
+    "provider": "Google",
+    "task": "Extraction",
+    "latency_ms": 390,
+    "prompt_tokens": 450,
+    "completion_tokens": 100,
+    "cost_usd": 8.5e-05,
+    "quality_score": 9.0
+  },
+  {
+    "model": "llama-3.1-8b-local",
+    "provider": "Ollama (Local)",
+    "task": "Summarization",
+    "latency_ms": 880,
+    "prompt_tokens": 420,
+    "completion_tokens": 125,
+    "cost_usd": 0.0,
+    "quality_score": 7.8
+  },
+  {
+    "model": "llama-3.1-8b-local",
+    "provider": "Ollama (Local)",
+    "task": "Coding",
+    "latency_ms": 1190,
+    "prompt_tokens": 380,
+    "completion_tokens": 210,
+    "cost_usd": 0.0,
+    "quality_score": 7.4
+  },
+  {
+    "model": "llama-3.1-8b-local",
+    "provider": "Ollama (Local)",
+    "task": "Reasoning",
+    "latency_ms": 1320,
+    "prompt_tokens": 310,
+    "completion_tokens": 220,
+    "cost_usd": 0.0,
+    "quality_score": 7.2
+  },
+  {
+    "model": "llama-3.1-8b-local",
+    "provider": "Ollama (Local)",
+    "task": "Extraction",
+    "latency_ms": 760,
+    "prompt_tokens": 450,
+    "completion_tokens": 95,
+    "cost_usd": 0.0,
+    "quality_score": 8.2
+  }
+]

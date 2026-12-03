@@ -1,0 +1,19 @@
+{
+  "google_sheet_input_row": {
+    "row_number": 2,
+    "topic": "Why AI Engineering roles now require RAG + Agent evaluation skills",
+    "niche": "Tech, Jobs & Market",
+    "tone": "insightful and concise",
+    "status": "pending"
+  },
+  "groq_llm_output": {
+    "linkedin_post": "Hiring for AI Engineers has shifted in 2026: building a basic chatbot is no longer enough. Companies now look for engineers who can design RAG pipelines, evaluate model latency vs. cost, and ship reliable agentic workflows. If you're preparing for AI roles, focus on evaluation harnesses and real-world automation. #AIEngineering #TechJobs #LLMs",
+    "telegram_post": "AI Engineering hiring update: Companies now prioritize RAG evaluation, cost/latency optimization, and production agent workflows over basic prompt demos.",
+    "instagram_caption": "AI roles in 2026 = RAG + Evaluation + Agents. Build measurable systems, not just chat demos! #AIJobs #TechCareers #MachineLearning #AIEngineer #TechTrends"
+  },
+  "google_sheet_updated_row": {
+    "row_number": 2,
+    "status": "posted",
+    "posted_at": "2026-12-03T19:00:02.000Z"
+  }
+}

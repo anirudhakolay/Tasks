@@ -1,0 +1,21 @@
+model,provider,task,latency_ms,prompt_tokens,completion_tokens,cost_usd,quality_score
+gpt-4o,OpenAI,Summarization,1120,420,140,0.00245,9.3
+gpt-4o,OpenAI,Coding,1480,380,260,0.00355,9.5
+gpt-4o,OpenAI,Reasoning,1650,310,290,0.003675,9.4
+gpt-4o,OpenAI,Extraction,980,450,110,0.002225,9.6
+gpt-4o-mini,OpenAI,Summarization,540,420,135,0.000144,8.7
+gpt-4o-mini,OpenAI,Coding,710,380,240,0.000201,8.6
+gpt-4o-mini,OpenAI,Reasoning,790,310,270,0.000208,8.4
+gpt-4o-mini,OpenAI,Extraction,460,450,105,0.000131,9.1
+claude-3.5-sonnet,Anthropic,Summarization,1240,420,150,0.00351,9.4
+claude-3.5-sonnet,Anthropic,Coding,1520,380,275,0.005265,9.7
+claude-3.5-sonnet,Anthropic,Reasoning,1710,310,300,0.00543,9.5
+claude-3.5-sonnet,Anthropic,Extraction,1050,450,115,0.003075,9.5
+gemini-2.5-flash,Google,Summarization,430,420,130,9.4e-05,8.8
+gemini-2.5-flash,Google,Coding,590,380,230,0.00013,8.7
+gemini-2.5-flash,Google,Reasoning,640,310,255,0.000133,8.6
+gemini-2.5-flash,Google,Extraction,390,450,100,8.5e-05,9.0
+llama-3.1-8b-local,Ollama (Local),Summarization,880,420,125,0.0,7.8
+llama-3.1-8b-local,Ollama (Local),Coding,1190,380,210,0.0,7.4
+llama-3.1-8b-local,Ollama (Local),Reasoning,1320,310,220,0.0,7.2
+llama-3.1-8b-local,Ollama (Local),Extraction,760,450,95,0.0,8.2
