@@ -1,0 +1,20 @@
+lets work on l2-01_rag_Chatbot
+L2-01 Retrieval-Augmented Generation (RAG) Chatbot Enhance a chatbot with document-based question answering 
+using Retrieval-Augmented Generation.
+Document ingestion (PDF/TXT)
+Vector store integration
+Retrieval + generation pipeline
+Context-aware responses
+RAG-enabled chatbot code
+Documentation of retrieval strategy
+Example queries and outputs
+
+this was the requirement what best we can do before starting the coding part what are the ideas we can work on
+we have to train with guardrails, negative prompts, as well as low latency and less space consumption,
+
+also RAGs require local LLMs right
+great
+first answer, then will start programming
+1. can youmake it easiest code lke a begineer will do
+2. what else special feature can be added
+3. if interviewer asks only document summarization can be done with free gemini account why to choose my project and how can it be applied to some real projects. it should not be like basic computer chatbot

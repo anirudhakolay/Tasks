@@ -4,3 +4,4 @@ __pycache__/
 .venv/
 venv/
 .DS_Store
+L2-01_RAG_Chatbot/uploaded_docs/

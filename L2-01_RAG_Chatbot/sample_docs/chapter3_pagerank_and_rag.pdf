@@ -1,0 +1,80 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+2 0 obj
+<< /Length 1021 >>
+stream
+BT
+/F1 11 Tf
+50 750 Td
+15 TL
+(Chapter 3: PageRank and Link Analysis) Tj T*
+() Tj T*
+(3.1 The Random Surfer Model) Tj T*
+(PageRank models a user randomly clicking links on the web. With probability d) Tj T*
+(\(the damping factor\), the surfer follows an outgoing link uniformly at random.) Tj T*
+(With probability \(1 - d\), the surfer jumps to any random page in the graph.) Tj T*
+(In standard exam problems, the damping factor is d = 0.85.) Tj T*
+() Tj T*
+(3.2 Exact PageRank Formula) Tj T*
+(For a page u in a graph of N total pages, let B\(u\) be the set of pages linking) Tj T*
+(to u, and let L\(v\) be the number of outgoing links from page v:) Tj T*
+(PR\(u\) = \(1 - d\) / N + d * sum_{v in B\(u\)} \(PR\(v\) / L\(v\)\)) Tj T*
+() Tj T*
+(3.3 Convergence and Dangling Nodes) Tj T*
+(PageRank is computed iteratively until the L1 norm between iterations is below) Tj T*
+(a small tolerance such as 1e-6. Pages with zero outgoing links \(dangling nodes\)) Tj T*
+(distribute their rank equally across all N pages.) Tj T*
+ET
+endstream
+endobj
+3 0 obj
+<< /Type /Page /Parent 6 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R >> >> /Contents 2 0 R >>
+endobj
+4 0 obj
+<< /Length 761 >>
+stream
+BT
+/F1 11 Tf
+50 750 Td
+15 TL
+(Chapter 3 \(Continued\): Retrieval-Augmented Generation \(RAG\)) Tj T*
+() Tj T*
+(3.4 Why Use RAG for Technical Study?) Tj T*
+(Large Language Models can hallucinate formulas or use definitions from a) Tj T*
+(different textbook edition. RAG grounds every answer in the student own) Tj T*
+(course PDFs and lecture notes by retrieving top-k relevant chunks first.) Tj T*
+() Tj T*
+(3.5 Guardrails and Negative Prompting) Tj T*
+(To prevent syllabus drift, a study tutor must apply strict negative prompts:) Tj T*
+(1. Do NOT use external knowledge outside the retrieved context.) Tj T*
+(2. Do NOT invent formulas, constants, or page numbers.) Tj T*
+(3. Refuse out-of-scope questions when retrieval similarity is below threshold.) Tj T*
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 6 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R >> >> /Contents 4 0 R >>
+endobj
+6 0 obj
+<< /Type /Pages /Kids [3 0 R 5 0 R] /Count 2 >>
+endobj
+7 0 obj
+<< /Type /Catalog /Pages 6 0 R >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000079 00000 n 
+0000001152 00000 n 
+0000001278 00000 n 
+0000002090 00000 n 
+0000002216 00000 n 
+0000002279 00000 n 
+trailer
+<< /Size 8 /Root 7 0 R >>
+startxref
+2328
+%%EOF

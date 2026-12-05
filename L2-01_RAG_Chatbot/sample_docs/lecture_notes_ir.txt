@@ -1,0 +1,21 @@
+CS-402 Lecture Notes: Information Retrieval & Vector Search
+
+1. Inverted Index & Tokenization
+An inverted index maps each normalized term (token) to the list of documents or chunks containing that term. Before indexing, text is lowercased and split into alphanumeric tokens. Stopwords may be filtered or down-weighted automatically by IDF.
+
+2. TF-IDF Weighting
+TF-IDF stands for Term Frequency - Inverse Document Frequency.
+- Term Frequency (TF): How often a term appears in a chunk, divided by total terms in that chunk.
+- Inverse Document Frequency (IDF): log((N + 1) / (df + 1)) + 1, where N is total chunks and df is the number of chunks containing the term.
+Rare technical terms (like "damping" or "PageRank") get higher IDF weights than common words.
+
+3. Cosine Similarity
+Each chunk and query is represented as a sparse TF-IDF vector. Cosine similarity measures the angle between the query vector Q and chunk vector D:
+cos(Q, D) = (Q . D) / (||Q|| * ||D||)
+Values range from 0.0 (no overlap) to 1.0 (identical term distribution).
+
+4. PageRank Overview (Exam Tip)
+PageRank models a web graph where links act as votes of confidence. A page has high rank if important pages link to it. See Chapter 3 PDF for the exact iterative formula and damping factor value used in the exam.
+
+5. Chunking Strategy
+Splitting long documents into overlapping chunks (e.g., 450 characters with 80-character overlap) ensures that definitions or formulas near a boundary are not cut in half.
