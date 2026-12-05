@@ -20,7 +20,7 @@ except Exception:
     pass
 
 st.set_page_config(page_title="Exam-Prep RAG Tutor", page_icon="📚", layout="centered")
-st.title("📚 Smart Study RAG Tutor")
+st.title(" Smart Study RAG Tutor")
 st.caption("Upload PDF/TXT notes, ask follow-up questions, and get source-grounded answers.")
 
 
@@ -62,7 +62,7 @@ bot = init_bot(docs_dir)
 
 # --- Sidebar: Upload Docs, Model, Quick Questions ---
 with st.sidebar:
-    st.header("📄 Study Documents")
+    st.header(" Study Documents")
     uploaded = st.file_uploader(
         "Upload PDF or TXT files",
         type=["pdf", "txt"],
@@ -82,6 +82,10 @@ with st.sidebar:
     st.caption(f"Chunks: {len(bot.chunks)} | Index: {bot.store.memory_kb()} KB")
 
     st.divider()
+    if os.getenv("GROQ_API_KEY"):
+        st.success("Groq API: Connected")
+    else:
+        st.warning("GROQ_API_KEY not found in Secrets — running in Local Extractive Mode.")
     selected_model = st.selectbox(
         "Groq Model",
         [
@@ -105,7 +109,7 @@ with st.sidebar:
         if st.button(q, use_container_width=True):
             st.session_state.pending_prompt = q
 
-    if st.button("🗑️ Clear Chat", use_container_width=True):
+    if st.button("Clear Chat", use_container_width=True):
         st.session_state.messages = []
         bot.history = []
         st.rerun()

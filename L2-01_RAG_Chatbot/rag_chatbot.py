@@ -153,7 +153,7 @@ class StudyRAGChatbot:
     def _retrieve_with_hints(
         self, query: str, search_query: str, top_k: int
     ) -> List[Tuple[DocumentChunk, float]]:
-        """Run TF-IDF search, plus numbered-question matching for worksheets."""
+        """Run TF-IDF search, plus numbered-question & neighbor-chunk expansion."""
         q_num = self._extract_question_number(query)
         if q_num:
             pattern = re.compile(rf"(?:^|\s){re.escape(q_num)}\.\s")
@@ -164,7 +164,25 @@ class StudyRAGChatbot:
             ]
             if matched:
                 return matched[:top_k]
-        return self.store.query(search_query, top_k=top_k)
+
+        results = self.store.query(search_query, top_k=top_k)
+
+        # If a top match is a short heading (e.g. 'CHAPTER 3 RESEARCH GAP'),
+        # also include the very next chunk from the same file so body text is present.
+        expanded: List[Tuple[DocumentChunk, float]] = []
+        seen_ids = set()
+        for chunk, score in results:
+            if chunk.chunk_id not in seen_ids:
+                expanded.append((chunk, score))
+                seen_ids.add(chunk.chunk_id)
+            if score > 0.0 and len(chunk.text) < 150:
+                idx = self.chunks.index(chunk)
+                if idx + 1 < len(self.chunks):
+                    nxt = self.chunks[idx + 1]
+                    if nxt.source == chunk.source and nxt.chunk_id not in seen_ids:
+                        expanded.append((nxt, score))
+                        seen_ids.add(nxt.chunk_id)
+        return expanded
 
     def _build_search_query(self, query: str) -> str:
         """For follow-up questions (e.g. 'Give me the formula'), include prior topic."""
@@ -219,7 +237,7 @@ class StudyRAGChatbot:
         return (response.choices[0].message.content or "").strip(), f"groq ({model})"
 
     def ask(
-        self, query: str, top_k: int = 3, model_name: str = ""
+        self, query: str, top_k: int = 5, model_name: str = ""
     ) -> Dict[str, object]:
         """Run guardrail -> cache -> TF-IDF retrieval -> threshold gate -> Groq."""
         # 1. Input guardrail
