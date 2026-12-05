@@ -1,21 +1,22 @@
 # L3-12: Model Evaluation Report
 
 ## 1. Objective
-Compare 5 LLMs across 4 representative enterprise tasks (**Summarization**, **Coding**, **Reasoning**, and **Extraction**) on three dimensions:
-- **Latency (ms)**
-- **Cost (USD per run)**
+Benchmark 6 **Groq** and **OpenRouter** LLMs (`openai/gpt-oss-20b`, `qwen/qwen3.8-27b`, `openai/gpt-oss-120b`, `nvidia/nemotron-3.5-super-vl:free`, `nvidia/nemotron-3-ultra-550b-a55b:free`, `openrouter/free`) across 4 enterprise tasks (**Summarization**, **Coding**, **Reasoning**, and **Extraction**) on:
+- **Latency (ms) & Throughput (tokens/sec)**
+- **Token Cost (USD per 4-task run & projected monthly spend)**
 - **Quality Score (0–10)**
 
-## 2. Summary Findings
-| Model | Provider | Avg Latency (ms) | Total Cost (4 runs) | Avg Quality (0–10) | Best Use Case |
-| :--- | :--- | :---: | :---: | :---: | :--- |
-| `claude-3.5-sonnet` | Anthropic | 1380 | \$0.01725 | **9.53** | Complex coding & reasoning |
-| `gpt-4o` | OpenAI | 1308 | \$0.01190 | 9.45 | High-accuracy general tasks |
-| `gemini-2.5-flash` | Google | **513** | \$0.00044 | 8.78 | Low-latency, cost-sensitive production |
-| `gpt-4o-mini` | OpenAI | 625 | \$0.00068 | 8.70 | High-volume structured extraction |
-| `llama-3.1-8b-local` | Ollama (Local) | 1038 | **\$0.00000** | 7.65 | Air-gapped / strict privacy workloads |
+## 2. Summary Findings (`benchmark_results.csv`)
+| Model | Provider | Avg Latency (ms) | Avg Throughput (tok/s) | Total Cost (4 runs) | Avg Quality (0–10) | Best Use Case |
+| :--- | :--- | :---: | :---: | :---: | :---: | :--- |
+| `openai/gpt-oss-120b` | Groq | 1030.0 | 209.6 | \$0.001776 | **9.40** | Complex coding & reasoning at fast LPU speeds |
+| `nvidia/nemotron-3-ultra-550b-a55b:free` | OpenRouter | 4725.0 | 43.3 | **\$0.000000** | 9.33 | Zero-cost deep reasoning (higher latency) |
+| `qwen/qwen3.8-27b` | Groq | 595.0 | 328.9 | \$0.000586 | 9.05 | Balanced speed, coding & structured extraction |
+| `nvidia/nemotron-3.5-super-vl:free` | OpenRouter | 3650.0 | 51.3 | **\$0.000000** | 8.98 | Free multi-step reasoning |
+| `openai/gpt-oss-20b` | Groq | **500.0** | **379.5** | \$0.000381 | 8.75 | Ultra-low-latency chatbots & RAG |
+| `openrouter/free` | OpenRouter | 2800.0 | 64.1 | **\$0.000000** | 8.58 | Free auto-routed fallback |
 
 ## 3. Recommendations
-- **Quality-First**: Use `claude-3.5-sonnet` or `gpt-4o` for coding and multi-step reasoning.
-- **Cost & Latency-First**: Use `gemini-2.5-flash` or `gpt-4o-mini` (over **20x cheaper** than frontier models with ~90%+ of the quality).
-- **Privacy-First**: Use `llama-3.1-8b-local` via Ollama when zero external data egress is required.
+- **Latency-First:** Use Groq `openai/gpt-oss-20b` (~500 ms avg, ~379.5 tok/s) for real-time RAG and chat.
+- **Quality + Speed Balance:** Use Groq `qwen/qwen3.8-27b` or `openai/gpt-oss-120b`.
+- **Zero-Cost Evaluation:** Use OpenRouter `:free` models when latency (3–5 s) is acceptable.

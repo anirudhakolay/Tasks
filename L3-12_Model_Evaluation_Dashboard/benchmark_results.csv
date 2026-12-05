@@ -1,21 +1,25 @@
-model,provider,task,latency_ms,prompt_tokens,completion_tokens,cost_usd,quality_score
-gpt-4o,OpenAI,Summarization,1120,420,140,0.00245,9.3
-gpt-4o,OpenAI,Coding,1480,380,260,0.00355,9.5
-gpt-4o,OpenAI,Reasoning,1650,310,290,0.003675,9.4
-gpt-4o,OpenAI,Extraction,980,450,110,0.002225,9.6
-gpt-4o-mini,OpenAI,Summarization,540,420,135,0.000144,8.7
-gpt-4o-mini,OpenAI,Coding,710,380,240,0.000201,8.6
-gpt-4o-mini,OpenAI,Reasoning,790,310,270,0.000208,8.4
-gpt-4o-mini,OpenAI,Extraction,460,450,105,0.000131,9.1
-claude-3.5-sonnet,Anthropic,Summarization,1240,420,150,0.00351,9.4
-claude-3.5-sonnet,Anthropic,Coding,1520,380,275,0.005265,9.7
-claude-3.5-sonnet,Anthropic,Reasoning,1710,310,300,0.00543,9.5
-claude-3.5-sonnet,Anthropic,Extraction,1050,450,115,0.003075,9.5
-gemini-2.5-flash,Google,Summarization,430,420,130,9.4e-05,8.8
-gemini-2.5-flash,Google,Coding,590,380,230,0.00013,8.7
-gemini-2.5-flash,Google,Reasoning,640,310,255,0.000133,8.6
-gemini-2.5-flash,Google,Extraction,390,450,100,8.5e-05,9.0
-llama-3.1-8b-local,Ollama (Local),Summarization,880,420,125,0.0,7.8
-llama-3.1-8b-local,Ollama (Local),Coding,1190,380,210,0.0,7.4
-llama-3.1-8b-local,Ollama (Local),Reasoning,1320,310,220,0.0,7.2
-llama-3.1-8b-local,Ollama (Local),Extraction,760,450,95,0.0,8.2
+model,provider,task,latency_ms,tokens_per_sec,prompt_tokens,completion_tokens,cost_usd,quality_score
+openai/gpt-oss-20b,Groq,Summarization,420,333.3,420,140,8.4e-05,8.7
+openai/gpt-oss-20b,Groq,Coding,580,413.8,380,240,0.00011,8.8
+openai/gpt-oss-20b,Groq,Reasoning,640,406.2,310,260,0.000109,8.6
+openai/gpt-oss-20b,Groq,Extraction,360,305.6,450,110,7.8e-05,8.9
+qwen/qwen3.8-27b,Groq,Summarization,510,284.3,420,145,0.000142,8.9
+qwen/qwen3.8-27b,Groq,Coding,690,369.6,380,255,0.000178,9.2
+qwen/qwen3.8-27b,Groq,Reasoning,750,360.0,310,270,0.00017,9.0
+qwen/qwen3.8-27b,Groq,Extraction,430,267.4,450,115,0.000136,9.1
+openai/gpt-oss-120b,Groq,Summarization,890,168.5,420,150,0.00039,9.3
+openai/gpt-oss-120b,Groq,Coding,1180,228.8,380,270,0.000514,9.5
+openai/gpt-oss-120b,Groq,Reasoning,1290,224.8,310,290,0.000503,9.4
+openai/gpt-oss-120b,Groq,Extraction,760,157.9,450,120,0.000369,9.4
+nvidia/nemotron-3.5-super-vl:free,OpenRouter,Summarization,3100,46.8,420,145,0.0,8.8
+nvidia/nemotron-3.5-super-vl:free,OpenRouter,Coding,4200,59.5,380,250,0.0,9.0
+nvidia/nemotron-3.5-super-vl:free,OpenRouter,Reasoning,4600,58.7,310,270,0.0,9.2
+nvidia/nemotron-3.5-super-vl:free,OpenRouter,Extraction,2700,40.7,450,110,0.0,8.9
+nvidia/nemotron-3-ultra-550b-a55b:free,OpenRouter,Summarization,4100,37.8,420,155,0.0,9.2
+nvidia/nemotron-3-ultra-550b-a55b:free,OpenRouter,Coding,5400,49.1,380,265,0.0,9.4
+nvidia/nemotron-3-ultra-550b-a55b:free,OpenRouter,Reasoning,5800,49.1,310,285,0.0,9.5
+nvidia/nemotron-3-ultra-550b-a55b:free,OpenRouter,Extraction,3600,31.9,450,115,0.0,9.2
+openrouter/free,OpenRouter,Summarization,2400,56.2,420,135,0.0,8.5
+openrouter/free,OpenRouter,Coding,3200,71.9,380,230,0.0,8.6
+openrouter/free,OpenRouter,Reasoning,3500,71.4,310,250,0.0,8.5
+openrouter/free,OpenRouter,Extraction,2100,50.0,450,105,0.0,8.7
