@@ -1,0 +1,52 @@
+### 1. Honest Answer: Is This Enough for a 2026 Interview?
+**Yes for Junior / Entry-to-Mid AI Engineer & Data Science interviews—especially as a live deployed demo—provided you know how to defend the design choices.**
+
+**Why interviewers will like it:**
+- **No "wrapper-only" crutch:** Instead of importing LangChain and hiding everything, you built tokenization, TF-IDF, cosine similarity, chunking, guardrails, and caching in plain Python you can explain line by line.
+- **Real engineering metrics:** You have live numbers (`400.59 KB` index for an `11.7 MB` PDF, `1.82 ms` retrieval, `0 ms` cache hits, `0 ms` LLM cost on out-of-scope refusals).
+- **Deployed & interactive:** Anyone can test it on Streamlit Cloud with their own PDFs.
+
+**3 follow-up questions a 2026 interviewer will ask (prepare these answers):**
+1. *"Why TF-IDF instead of dense embeddings?"* → **Answer:** TF-IDF gives sub-millisecond retrieval and ~400 KB footprint with zero GPU/embedding-model download. The trade-off is missing synonyms/paraphrases (e.g. `"what is my name?"` if `"name"` isn't literally in the PDF); in production, you'd upgrade `_retrieve_with_hints()` to **Hybrid Search (BM25 + dense embeddings + reranker)**.
+2. *"How do you evaluate RAG quality?"* → **Answer:** Measure **Retrieval Recall@K** (did we fetch the right page?) and **Faithfulness / Groundedness** (did the LLM stick to the retrieved chunks?) using a golden Q&A test set.
+3. *"How would you scale this to 10,000 PDFs?"* → **Answer:** Swap the in-memory `TFIDFVectorStore` for a persistent vector DB (ChromaDB, Qdrant, or pgvector) and run ingestion as a background job with file-hash deduplication.
+
+---
+
+### 2. Complete End-to-End Workflow (Every File & Function)
+
+Here is the exact path from startup to the final answer on screen:
+
+#### A. Configuration & Dependencies
+- [`requirements.txt`](file:///Users/anirudhakolay/Downloads/Projects/OS3_Task_AnirudhaKolay/L2-01_RAG_Chatbot/requirements.txt): Installs only 4 packages—`pypdf` (PDF parsing), `openai` (OpenAI-compatible client pointed at Groq), `python-dotenv` (local `.env` loading), and `streamlit` (web UI).
+- [`.env.example`](file:///Users/anirudhakolay/Downloads/Projects/OS3_Task_AnirudhaKolay/L2-01_RAG_Chatbot/.env.example) / `.env` (local) / Streamlit Secrets (cloud): Stores `GROQ_API_KEY` and default `GROQ_MODEL` (`openai/gpt-oss-20b`).
+- [`sample_docs/`](file:///Users/anirudhakolay/Downloads/Projects/OS3_Task_AnirudhaKolay/L2-01_RAG_Chatbot/sample_docs/): Holds the default study files ([`chapter3_pagerank_and_rag.pdf`](file:///Users/anirudhakolay/Downloads/Projects/OS3_Task_AnirudhaKolay/L2-01_RAG_Chatbot/sample_docs/chapter3_pagerank_and_rag.pdf) and [`lecture_notes_ir.txt`](file:///Users/anirudhakolay/Downloads/Projects/OS3_Task_AnirudhaKolay/L2-01_RAG_Chatbot/sample_docs/lecture_notes_ir.txt)).
+
+#### B. Step 1 — Web UI Boot & Session Isolation ([`app.py`](file:///Users/anirudhakolay/Downloads/Projects/OS3_Task_AnirudhaKolay/L2-01_RAG_Chatbot/app.py))
+1. Syncs `st.secrets` into `os.environ` so [`rag_chatbot.py`](file:///Users/anirudhakolay/Downloads/Projects/OS3_Task_AnirudhaKolay/L2-01_RAG_Chatbot/rag_chatbot.py) reads `GROQ_API_KEY` the same way locally and in the cloud.
+2. `get_session_docs_dir()` creates a private temporary folder per browser session and copies `sample_docs/` into it.
+3. When you upload a PDF/TXT in the sidebar, `save_uploaded_files()` writes it to that session folder and re-runs `StudyRAGChatbot(docs_dir=docs_dir)`.
+
+#### C. Step 2 — Document Ingestion & Chunking ([`ingest.py`](file:///Users/anirudhakolay/Downloads/Projects/OS3_Task_AnirudhaKolay/L2-01_RAG_Chatbot/ingest.py))
+1. `ingest_directory(docs_dir)` loops through every `.txt` and `.pdf` in the session folder.
+2. `load_text_pages()` reads `.txt` as page `1`; `load_pdf_pages()` uses `pypdf.PdfReader` to extract text **page by page**.
+3. `chunk_text(..., chunk_size=550, overlap=120)` normalizes whitespace and splits each page into overlapping chunks aligned on spaces, returning `DocumentChunk(chunk_id, source, page, text)` objects.
+
+#### D. Step 3 — Indexing ([`rag_chatbot.py`](file:///Users/anirudhakolay/Downloads/Projects/OS3_Task_AnirudhaKolay/L2-01_RAG_Chatbot/rag_chatbot.py) → `TFIDFVectorStore`)
+1. `tokenize()` lowercases text, extracts alphanumeric tokens, and drops common `STOPWORDS`.
+2. `add_chunks()` computes smoothed IDF (`log((N + 1) / (df + 1)) + 1.0`) and builds a sparse TF-IDF vector dictionary for every chunk. `memory_kb()` reports the approximate RAM footprint.
+
+#### E. Step 4 — Query Pipeline (`StudyRAGChatbot.ask()` in [`rag_chatbot.py`](file:///Users/anirudhakolay/Downloads/Projects/OS3_Task_AnirudhaKolay/L2-01_RAG_Chatbot/rag_chatbot.py))
+When you type a question in `app.py`, `bot.ask(prompt, model_name=selected_model)` runs 5 sequential gates:
+1. **Input Guardrail (`check_input_guardrail`):** Checks for prompt-injection phrases (`ignore previous instructions`, etc.). If matched, returns `guardrail-blocked` immediately (`0 ms`).
+2. **Follow-Up Expansion & Cache (`_build_search_query` + `self.cache`):** If the query has follow-up cues (`it`, `that`, `formula`, `chapter`, etc.), it prepends the previous user question. If the normalized query is in `self.cache`, it returns the cached answer (`0 ms`).
+3. **Retrieval (`_retrieve_with_hints`):**
+   - If the query asks for a numbered worksheet item (`first question`, `question 3`), `_extract_question_number()` matches `1. `, `3. `, etc.
+   - Otherwise, `store.query(..., top_k=5)` ranks chunks by cosine similarity.
+   - If a matched chunk is a short heading (`< 150` chars, like `"CHAPTER 3 RESEARCH GAP"`), it automatically appends the next sequential chunk from the same file so the body text is included.
+4. **Threshold Gate (`min_similarity = 0.15`):** If the top chunk scores `< 0.15`, it skips the LLM call completely and returns `threshold-refusal` (`0 ms` LLM, `0` tokens).
+5. **Groq Synthesis (`_call_groq`):** Sends `SYSTEM_PROMPT` (with strict negative rules + citation requirement) + last 2 conversation turns + retrieved chunks to `https://api.groq.com/openai/v1` (or falls back to `local-extractive` if no key is set). Saves the turn to `self.history` and `self.cache`.
+
+#### F. Step 5 — Streaming & Telemetry Display ([`app.py`](file:///Users/anirudhakolay/Downloads/Projects/OS3_Task_AnirudhaKolay/L2-01_RAG_Chatbot/app.py))
+- `st.status(...)` shows retrieval/synthesis progress, `st.write_stream(stream_words(...))` streams the answer, and `render_telemetry()` renders the mode, retrieval/LLM latency pills, cache status, and the expandable **Grounded Sources** list.
+- [`README.md`](file:///Users/anirudhakolay/Downloads/Projects/OS3_Task_AnirudhaKolay/L2-01_RAG_Chatbot/README.md) and [`example_queries.md`](file:///Users/anirudhakolay/Downloads/Projects/OS3_Task_AnirudhaKolay/L2-01_RAG_Chatbot/example_queries.md) document the architecture, setup, and verified sample runs for reviewers.
