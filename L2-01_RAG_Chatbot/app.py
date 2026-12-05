@@ -22,7 +22,6 @@ except Exception:
 
 st.set_page_config(
     page_title="Exam-Prep RAG Tutor",
-    page_icon="✨",
     layout="wide",
     initial_sidebar_state="expanded",
 )
@@ -123,7 +122,7 @@ def stream_words(text: str):
 
 def render_telemetry(res: dict) -> None:
     """Render compact AI telemetry pills + expandable source citations."""
-    cache_badge = "⚡ Cache Hit" if res["cache_hit"] else "🔎 Fresh"
+    cache_badge = "Cache Hit" if res["cache_hit"] else "Fresh"
     mode_class = "pill-amber" if "refusal" in res["mode"] or "blocked" in res["mode"] else "pill-green"
     st.markdown(
         f"""
@@ -137,7 +136,7 @@ def render_telemetry(res: dict) -> None:
         unsafe_allow_html=True,
     )
     if res.get("sources"):
-        with st.expander(f"📚 Grounded Sources ({len(res['sources'])})", expanded=False):
+        with st.expander(f"Grounded Sources ({len(res['sources'])})", expanded=False):
             for s in res["sources"]:
                 st.markdown(
                     f"- **`{s['source']}`** — Page `{s['page']}` · Similarity `{s['score']}`"
@@ -153,7 +152,7 @@ groq_connected = bool(os.getenv("GROQ_API_KEY"))
 
 # --- Sidebar: Knowledge Base, Model & Controls ---
 with st.sidebar:
-    st.markdown("### 🧠 Knowledge Base")
+    st.markdown("### Knowledge Base")
     uploaded = st.file_uploader(
         "Upload PDF or TXT study docs",
         type=["pdf", "txt"],
@@ -178,7 +177,7 @@ with st.sidebar:
             st.markdown(f"- `{name}`")
 
     st.divider()
-    st.markdown("### ⚡ Inference Engine")
+    st.markdown("### Inference Engine")
     if groq_connected:
         st.success("Groq LPU: Connected")
     else:
@@ -195,7 +194,7 @@ with st.sidebar:
     )
 
     st.divider()
-    if st.button("🗑️ New Conversation", use_container_width=True):
+    if st.button("New Conversation", use_container_width=True):
         st.session_state.messages = []
         bot.history = []
         st.rerun()
@@ -205,10 +204,10 @@ engine_label = f"Groq ({selected_model})" if groq_connected else "Local Extracti
 st.markdown(
     f"""
     <div class="ai-hero">
-        <h1>✨ Smart Study RAG Tutor</h1>
+        <h1>Smart Study RAG Tutor</h1>
         <p>Ask questions across your PDFs &amp; lecture notes with strict source grounding, negative-prompt guardrails, and sub-millisecond TF-IDF retrieval.</p>
         <div class="pill-row">
-            <span class="pill pill-green">● {engine_label}</span>
+            <span class="pill pill-green">{engine_label}</span>
             <span class="pill">TF-IDF Vector Store</span>
             <span class="pill">Guardrails Active</span>
             <span class="pill">Multi-Turn Memory</span>
@@ -223,9 +222,9 @@ if not st.session_state.messages:
     st.markdown("**Try asking:**")
     col1, col2, col3 = st.columns(3)
     starter_prompts = [
-        ("📘 Explain PageRank", "Explain PageRank"),
-        ("🧮 Chapter 3 Formula", "Give me the formula from chapter 3"),
-        ("🛡️ Test Guardrail", "Who won the 2022 FIFA World Cup?"),
+        ("Explain PageRank", "Explain PageRank"),
+        ("Chapter 3 Formula", "Give me the formula from chapter 3"),
+        ("Test Guardrail", "Who won the 2022 FIFA World Cup?"),
     ]
     for col, (label, q_text) in zip((col1, col2, col3), starter_prompts):
         if col.button(label, use_container_width=True):
@@ -234,8 +233,7 @@ if not st.session_state.messages:
 
 # --- Chat History ---
 for msg in st.session_state.messages:
-    avatar = "🧑‍🎓" if msg["role"] == "user" else "✨"
-    with st.chat_message(msg["role"], avatar=avatar):
+    with st.chat_message(msg["role"]):
         st.markdown(msg["content"])
         if msg.get("res"):
             render_telemetry(msg["res"])
@@ -246,10 +244,10 @@ if "pending_prompt" in st.session_state:
 
 if prompt:
     st.session_state.messages.append({"role": "user", "content": prompt})
-    with st.chat_message("user", avatar="🧑‍🎓"):
+    with st.chat_message("user"):
         st.markdown(prompt)
 
-    with st.chat_message("assistant", avatar="✨"):
+    with st.chat_message("assistant"):
         with st.status(
             f"Searching {len(bot.chunks)} chunks & synthesizing...",
             expanded=False,
