@@ -214,6 +214,7 @@ with tab_arena:
         st.rerun()
 
     if st.session_state.last_arena_outputs:
+        st.success(f"Recorded {len(st.session_state.live_records)} live run(s). Switch 'Data Source' in the sidebar to 'Live Only' to isolate them on the main charts.")
         cols = st.columns(len(st.session_state.last_arena_outputs))
         for col, item in zip(cols, st.session_state.last_arena_outputs):
             with col:
